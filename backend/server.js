@@ -23,7 +23,7 @@ const config = {
 // POST login CEO
 // POST CEO Login  — รองรับทั้ง /login และ /api/login
 app.post(["/login", "/api/login"], async (req, res) => {
-  const rawUser = req.body?.username ?? "";
+  const rawUser = req.body?.username ?? ""; // ถ้าค่า req.body เป็น null หรือ undefined → ใช้ค่าด้านขวาแทน (ที่นี่คือ "")
   const rawPass = req.body?.password ?? "";
 
   const username = String(rawUser).trim();

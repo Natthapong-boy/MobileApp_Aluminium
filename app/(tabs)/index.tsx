@@ -112,11 +112,14 @@ export default function Index() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
       });
-      const data = await res.json();
-      if (data?.success) {
+      const data = await res.json(); // บรรทัดนี้เอา res มาแปลงเป็น JSON และเก็บค่าเข้า data
+      if (data?.success) {  // ถ้า success เป็น true → ถือว่าล็อกอินผ่าน, เก็บสถานะว่าล็อกอินแล้ว, เคลียร์ฟอร์ม
+                              //ถ้าไม่ใช่ → ขึ้น Alert ตามข้อความจาก backend
         // อัปเดตสถานะใน Memory
         sessionLoggedIn = true;
-        setLoggedIn(true);
+        setLoggedIn(true);  /*ทำให้ state เปลี่ยน → React re-render component Index ใหม่
+                              รอบใหม่ loggedIn เป็น true แล้ว → เงื่อนไข if (!loggedIn) ไม่เข้า → ข้ามฟอร์ม login ไป render ส่วน Dashboard ด้านล่างแทน
+                              นั่นแหละคือ “หน้า Home” ของแอปตอนนี้*/ 
         setUsername("");
         setPassword("");
       } else {
@@ -225,7 +228,7 @@ export default function Index() {
                 <TextInput
                   placeholder="Username"
                   style={stylesLogin.input}
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#888" 
                   value={username}
                   onChangeText={setUsername}
                   autoCapitalize="none"
